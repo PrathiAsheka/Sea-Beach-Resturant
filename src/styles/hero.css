@@ -1,0 +1,137 @@
+/* =========================================================
+   Hero after the client's sample (overrides cinema.css's hero).
+   Measured against a 1672 × 941 reference: copy left at 5.6vw,
+   eyebrow at ~23% height, ~6vw headline, wave over the last ~20%.
+   ========================================================= */
+.dn-stage { --wave-h: clamp(150px, 21vh, 220px); }
+
+/* left-to-right shade so the copy reads over the film, as in the sample */
+.dn-shade {
+  background:
+    linear-gradient(90deg, rgba(12, 26, 37, .86) 0%, rgba(12, 26, 37, .55) 30%, rgba(12, 26, 37, .08) 58%, rgba(12, 26, 37, 0) 70%),
+    linear-gradient(180deg, rgba(12, 26, 37, .7) 0%, rgba(12, 26, 37, 0) 22%);
+}
+
+/* fine gold arc, top-left */
+.dn-arc { position: absolute; z-index: 4; left: 0; top: 16.5%; width: min(31vw, 520px); height: 15%; pointer-events: none; }
+
+/* ---------- copy ---------- */
+.dn-copy {
+  position: absolute; z-index: 5; bottom: auto;
+  top: 21.5%;
+  left: max(5.6vw, calc((100vw - 1500px) / 2));
+  width: min(980px, 62vw);
+}
+.dn-kicker { height: 1.4em; font-size: .9rem; letter-spacing: .5em; color: var(--cream); font-weight: 400; }
+.dn-k { display: inline-flex; gap: 0; }
+.dn-k b { font-weight: 400; color: var(--gold-2); margin: 0 .9em 0 .5em; letter-spacing: 0; }
+
+.dn-title {
+  margin: .24em 0 .22em;
+  font-size: clamp(2.8rem, 6.1vw, 6.6rem); line-height: .88; letter-spacing: -.012em; font-weight: 500;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, .35);
+}
+/* lines are masks for the turn-over; the second one has room for the tall script word */
+.dn-title .ln { padding: 0 .3em .06em 0; margin-bottom: -.06em; }
+.dn-title .ln > span { white-space: nowrap; }
+.dn-title .ln-2 { padding: .5em .6em .3em 0; margin: -.5em 0 -.3em; }
+.dn-title em { font-style: normal; color: inherit; }
+.dn-title .dn-script {
+  display: inline-block; font-family: var(--script); font-weight: 400; font-style: normal;
+  color: var(--gold-2); font-size: 1.62em; line-height: 0; letter-spacing: 0; vertical-align: baseline;
+  margin-left: .04em; transform: translateY(.06em) rotate(-4deg); transform-origin: left bottom;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .4);
+}
+
+.dn-sub { max-width: 540px; margin-bottom: 1.7rem; }
+.dn-sub p { font-size: 1.16rem; line-height: 1.5; color: rgba(255, 250, 243, .9); }
+
+.dn-copy .btn-row { gap: 26px; }
+.dn-copy .btn { min-width: 214px; justify-content: center; padding: 1em 1.9em; font-size: 1.02rem; font-weight: 500; }
+.dn-copy .btn-outline { border-color: rgba(255, 250, 243, .8); background: rgba(12, 26, 37, .12); }
+
+/* ---------- scroll cue ---------- */
+.dn-scroll {
+  position: absolute; z-index: 5; left: 50%; bottom: calc(var(--wave-h) * .9); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: calc(1 - var(--p) * 6); pointer-events: none;
+}
+.dn-mouse { width: 28px; height: 44px; border: 1.5px solid rgba(255, 250, 243, .9); border-radius: 14px; position: relative; }
+.dn-mouse i { position: absolute; left: 50%; top: 8px; width: 2px; height: 8px; margin-left: -1px; border-radius: 2px; background: var(--white); animation: wheel 1.8s infinite; }
+.dn-scroll-label { font-size: .86rem; color: var(--white); letter-spacing: .02em; }
+.dn-scroll-line { width: 1px; height: 26px; background: rgba(255, 250, 243, .6); }
+
+/* pause control: quiet, right-hand side */
+.dn-pause { position: absolute; z-index: 7; right: max(2.4vw, 16px); top: 50%; transform: translateY(-50%); width: 40px; height: 40px; }
+
+/* ---------- navy wave + features ---------- */
+.dn-base { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: var(--wave-h); }
+.dn-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dn-features {
+  position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%);
+  display: flex; align-items: center; margin: 0; padding: 0; list-style: none; width: max-content;
+}
+.dn-features li { display: flex; align-items: center; gap: 18px; padding: 0 2.6rem; }
+.dn-features li + li { border-left: 1px solid rgba(214, 170, 102, .45); }
+.dn-features .ic { width: 46px; height: 46px; color: var(--gold); stroke-width: 1.2; flex: none; }
+.dn-features strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; color: var(--cream); line-height: 1.2; }
+.dn-features span { display: block; font-size: .82rem; color: rgba(248, 238, 223, .72); }
+
+/* the ribbon now continues the navy wave */
+.dn + .ribbon { border-top: 0; }
+
+/* ---------- intro choreography additions ---------- */
+.dn-intro .dn-k[data-set="0"] { animation-delay: 1.35s; }
+.dn-intro .dn-scroll, .dn-intro .dn-features, .dn-intro .dn-arc { animation: fadeRise 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+.dn-intro .dn-features { animation-delay: 2.1s; }
+.dn-intro .dn-scroll { animation-delay: 2.3s; }
+.dn-intro .dn-arc { animation-delay: 1.6s; }
+
+/* ---------- header to match the sample ---------- */
+.site-header .nav-wrap { width: min(1560px, 89.5%); }
+.site-header .nav-cta { padding: .8em 1.5em; font-size: .98rem; gap: .6em; }
+.site-header .logo svg { width: 92px; height: 26px; margin-bottom: 6px; }
+.site-header .logo-name { font-family: var(--sans); font-weight: 300; font-size: 1.95rem; letter-spacing: .14em; }
+.site-header .logo-sub { color: var(--cream); font-size: .66rem; letter-spacing: .55em; margin-top: 9px; }
+@media (min-width: 981px) {
+  .nav { margin-left: auto; margin-right: auto; }
+  .nav a.active::after { bottom: -14px; }
+}
+
+/* ---------- medium screens ---------- */
+@media (max-width: 1200px) {
+  .dn-features li { padding: 0 1.6rem; gap: 12px; }
+  .dn-features .ic { width: 38px; height: 38px; }
+  .dn-features strong { font-size: 1.15rem; }
+}
+@media (max-width: 980px) {
+  .dn-copy { width: min(640px, 80vw); top: 20%; }
+  .dn-features span { display: none; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .dn-stage { --wave-h: 128px; }
+  .dn-copy { top: auto; left: 20px; right: 20px; width: auto; bottom: calc(var(--wave-h) + 26px); }
+  .dn-kicker { font-size: .7rem; letter-spacing: .36em; }
+  .dn-title { font-size: clamp(2.2rem, 9.6vw, 3.2rem); }
+  .dn-sub p { font-size: .96rem; }
+  .dn-sub { margin-bottom: 1.3rem; }
+  .dn-copy .btn-row { gap: 10px; }
+  .dn-copy .btn { min-width: 0; font-size: .88rem; padding: .85em .6em; }
+  .dn-arc, .dn-scroll { display: none; }
+  .dn-pause { top: 118px; transform: none; right: 16px; }
+  .dn-features { bottom: 16%; left: 10px; transform: none; width: calc(100% - 96px); justify-content: space-between; }   /* clears the floating Book button */
+  .dn-features li { flex-direction: column; gap: 6px; padding: 0 6px; flex: 1; text-align: center; }
+  .dn-features .ic { width: 28px; height: 28px; }
+  .dn-features strong { font-size: .8rem; }
+  .site-header .logo svg { width: 70px; height: 20px; }
+  .site-header .logo-name { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-mouse i { animation: none; }
+}
+
+/* the terrace film: on narrow screens keep the two guests (right of frame) in view */
+@media (max-width: 980px) { .dn-film { object-position: 78% 55%; } }

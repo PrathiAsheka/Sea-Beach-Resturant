@@ -1,0 +1,295 @@
+/* =========================================================
+   Seaglass — cinematic layer
+   Signature: a day-to-night hero, a sunny beach dinner film that
+   turns into a lantern-lit night as you scroll.
+   Supporting: page curtain, letterbox open, film grain,
+   masked heading rise, scroll parallax on image bands.
+   All values below are the FINAL state, so the page is complete
+   even if JavaScript never runs; js/cinema.js animates into it.
+   ========================================================= */
+html, body { background: var(--navy); }   /* no white flash between pages */
+body { background: var(--cream); }
+
+/* ---------- Day-to-night hero ----------
+   JS writes --p (scroll 0→1), --n (night 0→1) and a few derived values;
+   the defaults below are the daytime state, so the hero works without JS. */
+.dn { position: relative; background: var(--navy); color: var(--cream); }
+.dn-track { position: relative; height: 330vh; }                  /* scroll room for the sunset */
+.dn-stage {
+  position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; isolation: isolate;
+  --p: 0; --n: 0; --nf: -40; --glow: 0; --dusk: 0; --lbs: 1; --glints: 0;
+  --wm-c: rgba(248, 238, 223, .5);
+  --bar-t: max(9vh, 74px); --bar-b: 7vh;
+  --wm-fs: 15.2vw;
+}
+.dn-media { position: absolute; inset: 0; z-index: 0; }
+.dn-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  will-change: transform;
+}
+/* one film, graded by scroll: bright day → golden hour → night */
+.dn-film {
+  transform: scale(var(--day-s, 1.12)); object-position: 50% 55%;
+  filter: brightness(var(--fb, 1.42)) saturate(var(--fsat, 1.12)) contrast(var(--fc, .98));
+}
+/* day: the sky reads blue (colour blend keeps the footage's light, swaps its hue) */
+.dn-daysky { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: var(--day, 1);
+  background:
+    linear-gradient(180deg, rgba(150, 200, 255, .55) 0%, rgba(150, 200, 255, 0) 45%),
+    linear-gradient(180deg, rgba(255, 225, 170, 0) 35%, rgba(255, 215, 150, .55) 100%); }   /* bright sky, warm sunlit tables */
+/* day: soften the low sun into a high, hazy one */
+.dn-sunhaze { display: none; position: absolute; inset: 0; opacity: var(--day, 1); mix-blend-mode: multiply;
+  background: radial-gradient(ellipse 30% 26% at 62% 30%, rgba(190, 205, 225, .9), rgba(255, 255, 255, 0) 70%); }
+/* night falls from the top of the frame with a soft edge */
+.dn-nightsky { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6, 12, 34, .8) 0%, rgba(8, 16, 40, .45) 40%, rgba(10, 20, 38, .08) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--nf) * 1%), transparent calc(var(--nf) * 1% + 38%));
+          mask-image: linear-gradient(180deg, #000 calc(var(--nf) * 1%), transparent calc(var(--nf) * 1% + 38%)); }
+.dn-glow  { position: absolute; inset: 0; opacity: var(--glow); mix-blend-mode: overlay;      /* golden hour over the horizon */
+  background:
+    radial-gradient(ellipse 75% 55% at 70% 36%, rgba(255, 150, 50, .95), rgba(255, 100, 40, .45) 45%, transparent 75%),
+    linear-gradient(180deg, rgba(255, 140, 60, .35), rgba(255, 170, 90, .15)); }
+.dn-dusk  { position: absolute; inset: 0; opacity: var(--dusk); mix-blend-mode: multiply;      /* moonlit blue cast */
+  background: linear-gradient(180deg, rgb(70, 86, 160), rgb(96, 104, 170) 55%, rgb(120, 110, 150)); }
+.dn-shade { position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 26, 37, .78) 0%, rgba(12, 26, 37, .42) 38%, rgba(12, 26, 37, 0) 66%),
+    linear-gradient(270deg, rgba(12, 26, 37, .6) 0%, rgba(12, 26, 37, 0) 24%),
+    linear-gradient(180deg, rgba(12, 26, 37, .6) 0%, rgba(12, 26, 37, 0) 26%, rgba(12, 26, 37, 0) 58%, rgba(12, 26, 37, .8) 100%); }
+
+/* lantern light pooling on the sand after dark */
+.dn-bloom { position: absolute; inset: 0; opacity: var(--bloom, 0); mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 30% 30% at 86% 62%, rgba(255, 170, 80, .5), transparent 70%),
+    radial-gradient(ellipse 22% 22% at 10% 60%, rgba(255, 180, 100, .4), transparent 70%),
+    radial-gradient(ellipse 40% 18% at 55% 80%, rgba(255, 170, 90, .22), transparent 70%); }   /* candlelit tables */
+
+/* warm lantern glints that drift up once night has fallen */
+.dn-glints { position: absolute; inset: 0; opacity: var(--glints); pointer-events: none; }
+.dn-glints i {
+  position: absolute; bottom: -10px; width: var(--sz, 6px); height: var(--sz, 6px); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 150, .95), rgba(255, 170, 80, .35) 55%, transparent 70%);
+  animation: glint var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+@keyframes glint {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  12%  { opacity: 1; }
+  100% { transform: translate(var(--dx, 30px), -105vh); opacity: 0; }
+}
+
+/* cinema bars: present at the start, they retract as you scroll */
+.dn-bars i { position: absolute; left: 0; right: 0; z-index: 4; background: var(--navy); pointer-events: none; }
+.dn-bars i:first-child { top: 0; height: var(--bar-t); transform-origin: top; transform: scaleY(var(--lbs)); }
+.dn-bars i:last-child { bottom: 0; height: var(--bar-b); transform-origin: bottom; transform: scaleY(var(--lbs)); }
+
+/* opening shutter: a gold line splits the dark and the film opens */
+.dn-shutter { position: absolute; inset: 0; z-index: 8; pointer-events: none; visibility: hidden; }
+.dn-intro .dn-shutter { visibility: visible; }
+.dn-shutter i { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--navy); }
+.dn-shutter i:first-child { top: 0; }
+.dn-shutter i:last-child { bottom: 0; }
+.dn-shutter::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; z-index: 1;
+  background: linear-gradient(90deg, transparent, var(--gold-2), transparent); transform: scaleX(0);
+}
+.dn-intro .dn-shutter::after { animation: shLine 1.5s cubic-bezier(.65, 0, .35, 1) both; }
+.dn-intro .dn-shutter i:first-child { animation: shUp 1.5s cubic-bezier(.76, 0, .24, 1) .75s both; }
+.dn-intro .dn-shutter i:last-child { animation: shDown 1.5s cubic-bezier(.76, 0, .24, 1) .75s both; }
+@keyframes shLine { 0% { transform: scaleX(0); opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes shUp { to { transform: translateY(-101%); } }
+@keyframes shDown { to { transform: translateY(101%); } }
+.dn-intro .dn-film { animation: dnZoom 3.2s cubic-bezier(.2, .7, .2, 1) .75s both; }
+@keyframes dnZoom { from { scale: 1.22; } to { scale: 1; } }
+
+/* copy: bottom-left, above the wordmark */
+.dn-copy {
+  position: absolute; z-index: 5;
+  left: max(5vw, calc((100vw - 1320px) / 2));
+  bottom: calc(var(--bar-b) * var(--lbs) + var(--wm-fs) * .62 + 3vh);
+  width: min(640px, 86vw);
+}
+.dn-kicker { position: relative; height: 1.3em; margin: 0; overflow: hidden;
+  font-size: .78rem; letter-spacing: .42em; text-transform: uppercase; color: var(--gold-2); }
+.dn-k { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.dn-k:not([data-set="0"]) { transform: translateY(110%); }
+.dn-title {
+  position: relative; margin: .35em 0 .4em; font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2.7rem, 6vw, 6.2rem); line-height: .98; letter-spacing: -.01em; color: var(--white);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+.dn-title em { font-style: italic; color: var(--gold-2); }
+.dn-set { display: block; }
+.dn-set:not([data-set="0"]) { position: absolute; inset: 0; }
+.ln { display: block; overflow: hidden; padding: 0 .1em .1em 0; margin-bottom: -.1em; }
+.ln > span { display: inline-block; will-change: transform; }
+.dn-set:not([data-set="0"]) .ln > span { transform: translateY(112%); }
+.dn-sub { display: grid; max-width: 470px; margin-bottom: 1.6rem; }
+.dn-sub p { grid-area: 1 / 1; margin: 0; font-size: 1.02rem; line-height: 1.6; color: rgba(248, 238, 223, .88); }
+.dn-sub p:not([data-set="0"]) { opacity: 0; }
+
+/* intro: copy rises in line by line once the film is open */
+.dn-intro .dn-k[data-set="0"],
+.dn-intro .dn-set[data-set="0"] .ln > span { animation: lnIn 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+.dn-intro .dn-k[data-set="0"] { animation-delay: 1.45s; }
+.dn-intro .dn-set[data-set="0"] .ln:nth-child(1) > span { animation-delay: 1.55s; }
+.dn-intro .dn-set[data-set="0"] .ln:nth-child(2) > span { animation-delay: 1.67s; }
+.dn-intro .dn-sub, .dn-intro .dn-copy .btn-row, .dn-intro .dn-clock { animation: fadeRise 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+.dn-intro .dn-sub { animation-delay: 1.85s; }
+.dn-intro .dn-copy .btn-row { animation-delay: 1.95s; }
+.dn-intro .dn-clock { animation-delay: 2.05s; }
+@keyframes lnIn { from { translate: 0 112%; } to { translate: 0 0; } }
+@keyframes fadeRise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+.dn-intro .site-header { animation: navDrop 1.1s cubic-bezier(.2, .7, .2, 1) 1.35s both; }
+@keyframes navDrop { from { translate: 0 -120%; } to { translate: 0 0; } }
+
+/* the clock: sun → moon, noon → night; doubles as the scroll indicator */
+.dn-clock {
+  position: absolute; z-index: 5; right: max(4vw, calc((100vw - 1320px) / 2)); top: 50%;
+  transform: translateY(-46%);
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+}
+.dn-orb { width: 50px; height: 50px; }
+.dn-orb span {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, var(--orb-a, #fff1c9), var(--orb-b, #f0a64a) 72%);
+  box-shadow: 0 0 34px var(--orb-glow, rgba(255, 180, 80, .75));
+  /* a shadow disc slides across: full sun by day, crescent moon at night */
+  -webkit-mask-image: radial-gradient(circle at var(--mx, 175%) var(--my, -60%), transparent 0 45%, #000 46%);
+          mask-image: radial-gradient(circle at var(--mx, 175%) var(--my, -60%), transparent 0 45%, #000 46%);
+}
+.dn-time { margin: 0; font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--white);
+  font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.dn-rail { position: relative; width: 1px; height: min(30vh, 260px); margin: 6px 0; background: rgba(248, 238, 223, .28); }
+.dn-rail-fill { position: absolute; inset: 0; background: linear-gradient(var(--gold-2), var(--gold)); transform-origin: top; transform: scaleY(var(--p)); }
+.dn-rail-dot { position: absolute; left: 50%; top: calc(var(--p) * 100%); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 0 4px rgba(214, 170, 102, .25); }
+.dn-tick { position: absolute; right: 16px; top: calc(var(--at) * 100%); transform: translateY(-50%);
+  font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(248, 238, 223, .66); white-space: nowrap; }
+.dn-hint { margin: 0; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(248, 238, 223, .72);
+  opacity: calc(1 - var(--p) * 4); }
+.dn-pause {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--white);
+  background: rgba(12, 26, 37, .35); border: 1px solid rgba(255, 250, 243, .45); backdrop-filter: blur(6px);
+}
+.dn-pause:hover { border-color: var(--gold-2); color: var(--gold-2); }
+.dn-pause .ic { width: 18px; height: 18px; }
+
+/* giant outlined wordmark sitting on the bottom bar */
+.dn-word {
+  position: absolute; z-index: 3; left: 0; right: 0; margin: 0;
+  bottom: calc(var(--bar-b) * var(--lbs) - var(--wm-fs) * .17);
+  text-align: center; white-space: nowrap; pointer-events: none;
+  font-family: var(--serif); font-weight: 500; font-size: var(--wm-fs); line-height: .8; letter-spacing: .06em;
+  color: transparent; -webkit-text-stroke: 1px var(--wm-c);
+  transform: translateX(calc(var(--p) * -4vw));
+}
+.dn-word span { display: inline-block; }
+.dn-intro .dn-word span { animation: wmRise 1.6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(1.2s + var(--i) * .07s); }
+@keyframes wmRise { from { translate: 0 70%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+/* tablets / small laptops */
+@media (max-width: 1100px) {
+  .dn-clock { right: 3vw; }
+  .dn-copy { width: min(560px, 74vw); }
+}
+/* phones: copy at the bottom, a compact clock top-right */
+@media (max-width: 720px) {
+  .dn-stage { --bar-t: 64px; --bar-b: 5vh; --wm-fs: 17vw; }
+  .dn-copy { left: 20px; right: 20px; width: auto; bottom: max(100px, calc(var(--bar-b) * var(--lbs) + var(--wm-fs) * .62 + 16px)); }  /* clears the floating Book button */
+  .dn-film { object-position: 50% 60%; }
+  .dn-title { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+  .dn-kicker { font-size: .66rem; letter-spacing: .3em; }
+  .dn-sub { margin-bottom: 1.1rem; }
+  .dn-sub p { font-size: .92rem; }
+  .dn-copy .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dn-copy .btn { justify-content: center; padding: .85em .6em; font-size: .86rem; white-space: nowrap; }
+  .dn-clock { top: calc(var(--bar-t) + 30px); right: 16px; transform: none; flex-direction: row; gap: 10px; }
+  .dn-orb { width: 30px; height: 30px; }
+  .dn-time { font-size: 1.3rem; }
+  .dn-rail, .dn-hint { display: none; }
+}
+
+/* ---------- Moving ribbon (speeds up with scroll) ---------- */
+.ribbon { position: relative; z-index: 2; overflow: hidden; background: var(--navy); padding: 18px 0;
+  border-top: 1px solid rgba(214, 170, 102, .25); border-bottom: 1px solid rgba(214, 170, 102, .25); }
+.ribbon-track { display: flex; width: max-content; will-change: transform; }
+.ribbon-track span {
+  display: inline-flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem; white-space: nowrap;
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.3rem); color: var(--cream);
+}
+.ribbon-track span::after { content: ""; width: 9px; height: 9px; transform: rotate(45deg); background: var(--gold); }
+.ribbon-track span:nth-child(even) { color: var(--gold-2); }
+
+/* ---------- Site-wide motion ---------- */
+/* scroll progress line */
+.scroll-line { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 260; pointer-events: none;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2)); transform-origin: left; transform: scaleX(var(--sp, 0)); }
+/* images unmask upward and settle from a slight zoom */
+/* (the clip sits on the img, so the wrapper stays visible to the IntersectionObserver) */
+.mask-in img { clip-path: inset(100% 0 0 0); scale: 1.22;
+  transition: clip-path 1.25s cubic-bezier(.76, 0, .24, 1), scale 1.6s cubic-bezier(.2, .7, .2, 1), transform .8s var(--ease); }
+.mask-in.shown img { clip-path: inset(0 0 0 0); scale: 1; }
+/* inner-page titles: letters rise one by one */
+.split-title .ch { display: inline-block; translate: 0 105%; opacity: 0;
+  transition: translate 1.1s cubic-bezier(.2, .7, .2, 1), opacity .8s; transition-delay: calc(.55s + var(--i) * .045s); }
+.split-title .word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.split-title.go .ch { translate: 0 0; opacity: 1; }
+/* magnetic buttons (fine pointers only; set from JS) */
+.btn { translate: var(--mgx, 0) var(--mgy, 0);
+  transition: transform .3s var(--ease), background .3s, color .3s, box-shadow .3s, border-color .3s, translate .4s var(--ease); }
+
+/* ---------- Page curtain (fade between pages) ---------- */
+.curtain {
+  position: fixed; inset: 0; z-index: 300; background: var(--navy); pointer-events: none;
+  display: grid; place-items: center; opacity: 0; transition: opacity .45s var(--ease);
+}
+.curtain::after {
+  content: ""; width: 120px; height: 1px; background: var(--gold-2);
+  transform: scaleX(0); transition: transform .45s var(--ease);
+}
+html.curtain-on .curtain { opacity: 1; pointer-events: auto; }
+html.curtain-on .curtain::after { transform: scaleX(1); }
+
+/* ---------- Letterbox opening on inner-page heroes ---------- */
+.letterbox { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.letterbox i {
+  position: absolute; left: 0; right: 0; height: 50.5%; background: var(--navy);
+  transition: transform 1.3s cubic-bezier(.76, 0, .24, 1) .1s;
+}
+.letterbox i:first-child { top: 0; }
+.letterbox i:last-child { bottom: 0; }
+.letterbox.open i:first-child { transform: translateY(-100%); }
+.letterbox.open i:last-child { transform: translateY(100%); }
+
+/* ---------- Film grain over everything ---------- */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 250; pointer-events: none; opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+
+/* ---------- Masked heading rise (section titles slide up out of a slot) ---------- */
+.reveal h2, h2.reveal {
+  clip-path: inset(-20% -5% 100% -5%);
+  transform: translateY(.45em);
+  transition: clip-path 1.1s var(--ease), transform 1.1s var(--ease), opacity .9s var(--ease);
+}
+.reveal.in h2, h2.reveal.in { clip-path: inset(-20% -5% -25% -5%); transform: none; }
+
+/* ---------- Scroll parallax for image bands (replaces fixed backgrounds) ---------- */
+.bg-image-band .bg { inset: -18% 0; background-attachment: scroll; will-change: transform; }
+
+/* ---------- Reduced motion: everything lands in its final state ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dn-track { height: 100vh; }
+  .dn-glints, .dn-hint, .dn-bars { display: none; }
+  .mask-in img { clip-path: none; scale: 1; transition: none; }
+  .split-title .ch { translate: 0 0; opacity: 1; transition: none; }
+  .letterbox, .curtain { display: none; }
+  body::after { animation: none; }
+  .reveal h2, h2.reveal { clip-path: none; transform: none; }
+}
