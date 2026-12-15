@@ -51,8 +51,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {BRAND.name} {titleCase(BRAND.sub)}. Concept website: menu, prices and reviews are sample content.</span>
-          <span>Made with sea breeze &amp; good vibes</span>
+          <span>© {new Date().getFullYear()} {titleCase(BRAND.name)} {titleCase(BRAND.sub)}. All rights reserved.</span>
+          <span>Designed &amp; developed by <strong className="maker">Let Me Handle You</strong></span>
         </div>
       </div>
     </footer>

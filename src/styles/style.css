@@ -568,46 +568,10 @@ section { position: relative; }
 }
 
 /* =========================================================
-   Immersive layer: 360° tour, 3D carousel, tilt cards
+   Immersive layer: 3D carousel, tilt cards
    ========================================================= */
 
-/* ---------- 360° panorama ---------- */
-.pano-wrap {
-  position: relative; border-radius: 26px; overflow: hidden;
-  border: 1px solid rgba(214,170,102,.55);
-  box-shadow: 0 50px 90px -40px rgba(12,26,37,.75);
-  background: var(--navy) url("/assets/360/palm-beach.jpg") center / cover;
-}
-.pano { width: 100%; aspect-ratio: 16 / 8; min-height: 360px; }
-.pano:focus-visible { outline: 3px solid var(--gold-2); outline-offset: -6px; }
-.pano-badge {
-  position: absolute; top: 18px; right: 18px; z-index: 3; pointer-events: none;
-  display: flex; align-items: center; gap: 8px;
-  background: rgba(12,26,37,.72); backdrop-filter: blur(8px);
-  color: var(--gold-2); padding: 8px 16px; border-radius: 99px; font-size: .88rem; font-weight: 500;
-}
-.pano-badge .ic { animation: spin360 6s linear infinite; }
-@keyframes spin360 { to { transform: rotate(360deg); } }
-.pano-scenes {
-  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 3;
-  display: flex; gap: 6px; padding: 6px; border-radius: 99px;
-  background: rgba(12,26,37,.66); backdrop-filter: blur(10px);
-  border: 1px solid rgba(214,170,102,.35);
-}
-.pano-scenes button {
-  border: 0; background: transparent; color: var(--cream); cursor: pointer; white-space: nowrap;
-  padding: .55em 1.25em; min-height: 44px; border-radius: 99px; font-size: .92rem;
-  transition: background .25s, color .25s;
-}
-.pano-scenes button:hover { color: var(--gold-2); }
-.pano-scenes button[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--navy); }
-.pano-scenes button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 .credit { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1rem; }
-/* tame Pannellum's default chrome to match the brand */
-.pnlm-container { background: transparent !important; font-family: var(--sans) !important; }
-.pnlm-controls { border-radius: 10px !important; border: 0 !important; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
-.pnlm-load-box { background: rgba(12,26,37,.8) !important; border-radius: 14px !important; }
-.pnlm-about-msg { display: none !important; }
 
 /* ---------- 3D ring carousel ---------- */
 .ring-stage {
@@ -670,12 +634,7 @@ section { position: relative; }
 .hero-bg, .hero-content { transition: transform .6s var(--ease); }
 
 @media (max-width: 680px) {
-  .pano { aspect-ratio: 4 / 5; min-height: 0; }
-  .pano-scenes { left: 12px; right: 12px; transform: none; overflow-x: auto; }
-  .pano-scenes button { padding: .5em .9em; font-size: .85rem; }
-  .pano-badge { top: auto; bottom: 86px; right: 50%; transform: translateX(50%); white-space: nowrap; }
   .ring-stage { --w: 190px; --h: 260px; --r: 270px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pano-badge .ic { animation: none; }
 }

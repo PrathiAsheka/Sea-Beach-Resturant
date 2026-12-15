@@ -27,7 +27,7 @@
 .dn-k b { font-weight: 400; color: var(--gold-2); margin: 0 .9em 0 .5em; letter-spacing: 0; }
 
 .dn-title {
-  margin: .24em 0 .22em;
+  margin: .24em 0 .42em;
   font-size: clamp(2.8rem, 6.1vw, 6.6rem); line-height: .88; letter-spacing: -.012em; font-weight: 500;
   text-shadow: 0 8px 36px rgba(0, 0, 0, .35);
 }
@@ -116,7 +116,7 @@
   .dn-shade { background: linear-gradient(0deg, rgba(12, 26, 37, .9) 0%, rgba(12, 26, 37, .78) 42%, rgba(12, 26, 37, .2) 66%, rgba(12, 26, 37, 0) 78%), linear-gradient(180deg, rgba(12, 26, 37, .7) 0%, rgba(12, 26, 37, 0) 22%); }
   .dn-copy { top: auto; left: 20px; right: 20px; width: auto; bottom: calc(var(--wave-h) + 26px); }
   .dn-kicker { font-size: .7rem; letter-spacing: .36em; }
-  .dn-title { font-size: clamp(2.2rem, 9.6vw, 3.2rem); }
+  .dn-title { font-size: clamp(2.2rem, 9.6vw, 3.2rem); margin-bottom: .5em; }
   .dn-sub p { font-size: .96rem; }
   .dn-sub { margin-bottom: 1.3rem; }
   .dn-copy .btn-row { gap: 10px; }

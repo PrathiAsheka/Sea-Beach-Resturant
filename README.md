@@ -33,7 +33,6 @@ src/
     Layout.jsx            header/footer shell, page curtain, shared scroll motion
     DayNightHero.jsx      the day-to-night film hero
     PageHero.jsx          inner-page hero (letterbox + SplitText title)
-    Pano.jsx              360° tour (Pannellum from a CDN)
     ValidatedForm.jsx     front-end-only form with error summary
     Cursor.jsx, Dialog.jsx, Header.jsx, Footer.jsx, Decor.jsx, Icon.jsx
     reactbits/            React Bits components, as fetched
@@ -41,7 +40,6 @@ src/
   styles/
     style.css, cinema.css styles carried over from the static site
     react.css             additions and overrides for the React build
-public/assets/360/        panoramas for the 360° tour
 ```
 
 ## The motion, page by page
@@ -69,7 +67,6 @@ public/assets/360/        panoramas for the 360° tour
 - **Hero film:** the `FILM` constant in `src/components/DayNightHero.jsx` (currently Pexels 29061136, "Tranquil beach sunset in Sri Lanka", free to use; ideally replace it with Soul Beach's own footage).
 - **Hero headlines:** the `STAGES` array in the same file.
 - **Dishes and prices:** the `PLATES` array in `pages/Home.jsx` and the `MENU` array in `pages/Menu.jsx`.
-- **360° photos:** replace the files in `public/assets/360/` and keep their names.
 
 ## Adding another React Bits component
 

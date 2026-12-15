@@ -141,3 +141,6 @@ body::after { content: none; }
 
 /* real map on the Contact page */
 .map-embed { display: block; width: 100%; border: 0; filter: saturate(.85) contrast(1.02); }
+.footer-bottom .maker { color: var(--gold-2); font-weight: 500; }
+.footer-bottom { padding-right: 84px; padding-bottom: 12px; }   /* clears the floating Book button */
+@media (max-width: 720px) { .footer-bottom { flex-direction: column; } }

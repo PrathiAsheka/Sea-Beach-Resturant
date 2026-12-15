@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import DayNightHero from "../components/DayNightHero";
-import Pano from "../components/Pano";
 import Icon from "../components/Icon";
 import { Palm, Wave } from "../components/Decor";
 import ScrollVelocity from "../components/reactbits/ScrollVelocity";
@@ -162,22 +161,8 @@ export default function Home() {
         <Wave />
       </section>
 
-      {/* 360° VIRTUAL TOUR */}
-      <section className="section" id="tour" data-palm="right">
-        <Palm side="right" />
-        <div className="container">
-          <div className="section-head center reveal">
-            <span className="eyebrow lined">Virtual Tour</span>
-            <h2>Take a 360° Look Around</h2>
-            <p className="lead">Drag, swipe or use your arrow keys to explore the shoreline before you visit.</p>
-          </div>
-          <Pano />
-          <p className="credit">360° panoramas from Poly Haven (CC0) — placeholders for the restaurant's own 360° photos.</p>
-        </div>
-      </section>
-
       {/* EXPERIENCE TEASERS */}
-      <section className="section" data-palm="left" style={{ paddingTop: 0 }}>
+      <section className="section" data-palm="left">
         <div className="container">
           <div className="section-head center reveal">
             <span className="eyebrow lined">Something for Every Mood</span>
