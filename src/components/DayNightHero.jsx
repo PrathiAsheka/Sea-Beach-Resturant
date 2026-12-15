@@ -111,7 +111,7 @@ export default function DayNightHero() {
     render(0);
     if (!REDUCED) {
       gsap.timeline({
-        scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 1.1, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
       }).to(state, { p: 1, ease: "none", onUpdate: () => render(state.p) });
 
 

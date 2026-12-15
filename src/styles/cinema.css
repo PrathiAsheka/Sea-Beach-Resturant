@@ -14,7 +14,7 @@ body { background: var(--cream); }
    JS writes --p (scroll 0→1), --n (night 0→1) and a few derived values;
    the defaults below are the daytime state, so the hero works without JS. */
 .dn { position: relative; background: var(--navy); color: var(--cream); }
-.dn-track { position: relative; height: 330vh; }                  /* scroll room for the sunset */
+.dn-track { position: relative; height: 200vh; }                  /* scroll room for the sunset: one screen of scrolling, day to night */
 .dn-stage {
   position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; isolation: isolate;
   --p: 0; --n: 0; --nf: -40; --glow: 0; --dusk: 0; --lbs: 1; --glints: 0;

@@ -44,7 +44,7 @@ src/
 
 ## The motion, page by page
 
-- **Home hero:** laid out after the client's sample (eyebrow, serif headline with a gold script word, "Scroll Down" cue, navy wave with three features). Behind it, one film of a Sri Lankan beach at sunset (the west-coast view Soul Beach faces). As you scroll, a scrubbed ScrollTrigger (`scrub: 1.1`) grades it from day through golden hour to night. The headline turns over in three stages (…Right on the *Beach* → …for the *Sunset* → …Close to the *Waves*). The opening (gold line, shutter, film zoom) plays on first load.
+- **Home hero:** laid out after the client's sample (eyebrow, serif headline with a gold script word, "Scroll Down" cue, navy wave with three features). Behind it, one film of a Sri Lankan beach at sunset (the west-coast view Soul Beach faces). As you scroll, a scrubbed ScrollTrigger (`scrub: 0.6`, over one screen of scrolling) grades it from day through golden hour to night. The headline turns over in three stages (…Right on the *Beach* → …for the *Sunset* → …Close to the *Waves*). The opening (gold line, shutter, film zoom) plays on first load.
 - **Ribbon:** React Bits ScrollVelocity. It speeds up and leans in the direction you scroll.
 - **Statement:** the words light up as you read down the page. The numbers below it count up (CountUp).
 - **Signature plates:** on desktop the section pins and the cards slide sideways while you scroll. Each photo drifts inside its frame. Phones get a native swipe row instead.
