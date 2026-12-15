@@ -7,10 +7,9 @@ import Icon from "./Icon";
 export function Socials({ style }) {
   return (
     <div className="socials" style={style}>
-      <a href="#" aria-label="Instagram"><Icon name="instagram" /></a>
-      <a href="#" aria-label="Facebook"><Icon name="facebook" /></a>
-      <a href="#" aria-label="Music"><Icon name="music" /></a>
-      <a href="#" aria-label="Chat"><Icon name="chat" /></a>
+      <a href={BRAND.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon name="facebook" /></a>
+      <a href={BRAND.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><Icon name="tiktok" /></a>
+      <a href={`tel:${BRAND.tel}`} aria-label={`Call ${BRAND.phone}`}><Icon name="phone" /></a>
     </div>
   );
 }
@@ -38,7 +37,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Stay in the Loop</h4>
-            <p>{BRAND.address}<br />{BRAND.phone}<br />{BRAND.email}</p>
+            <p>{BRAND.address}<br /><a href={`tel:${BRAND.tel}`}>{BRAND.phone}</a></p>
             <form className="newsletter" onSubmit={e => { e.preventDefault(); setSubscribed(true); }}>
               {subscribed ? (
                 <span role="status" style={{ padding: ".8em 1.2em" }}>Thanks — you're on the list!</span>
@@ -52,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {BRAND.name} {titleCase(BRAND.sub)}. Concept website — sample content.</span>
+          <span>© {new Date().getFullYear()} {BRAND.name} {titleCase(BRAND.sub)}. Concept website: menu, prices and reviews are sample content.</span>
           <span>Made with sea breeze &amp; good vibes</span>
         </div>
       </div>

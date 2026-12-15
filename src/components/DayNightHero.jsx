@@ -125,7 +125,7 @@ export default function DayNightHero() {
   }, { scope: root });
 
   return (
-    <section className="dn" aria-label="Welcome to Seaglass" ref={root}>
+    <section className="dn" aria-label="Welcome to Soul Beach" ref={root}>
       <div className="dn-track">
         <div className="dn-stage">
           <div className="dn-media" aria-hidden="true">
@@ -165,7 +165,7 @@ export default function DayNightHero() {
                   <span className="ln ln-2"><span>{s.lines[1]} <em className="dn-script">{s.script}</em></span></span>
                 </span>
               ))}
-              <span className="sr-only">Seaglass Beach Kitchen — where the ocean meets your table, from sunlit lunches to lantern-lit dinners on the sand</span>
+              <span className="sr-only">Soul Beach Colombo — where the ocean meets your table, from sunlit lunches to lantern-lit dinners on the sand</span>
             </h1>
             <div className="dn-sub">
               {STAGES.map((s, i) => <p key={i} data-set={i} aria-hidden={i > 0}>{s.sub}</p>)}

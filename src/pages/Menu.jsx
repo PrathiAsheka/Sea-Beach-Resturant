@@ -31,7 +31,7 @@ const MENU = [
   ] },
   { id: "drinks", tab: "Drinks", title: "From the Bar", note: "Tropical fruit, fresh herbs and plenty of ice.", drinks: [
     ["Golden Hour Spritz", "Passionfruit, rum, sparkling citrus", "1,800"],
-    ["Seaglass Mojito", "Lime, mint, cane sugar, soda", "1,700"],
+    ["Soul Beach Mojito", "Lime, mint, cane sugar, soda", "1,700"],
     ["King Coconut Cooler", "Fresh coconut, ginger, lime", "1,200"],
     ["Spiced Pineapple Sour", "Cinnamon, pineapple, bourbon", "1,900"],
     ["Mango Lassi", "Ripe mango, yoghurt, cardamom", "900"],

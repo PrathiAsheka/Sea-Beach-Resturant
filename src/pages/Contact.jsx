@@ -17,33 +17,25 @@ export default function Contact() {
             <h2>Visit Us</h2>
             <ul className="info-list">
               <li><span><Icon name="pin" /></span><div><strong>Address</strong><span>{BRAND.address}</span></div></li>
-              <li><span><Icon name="phone" /></span><div><strong>Phone</strong><span>{BRAND.phone}</span></div></li>
-              <li><span><Icon name="mail" /></span><div><strong>Email</strong><span>{BRAND.email}</span></div></li>
+              <li><span><Icon name="phone" /></span><div><strong>Phone</strong><a href={`tel:${BRAND.tel}`}>{BRAND.phone}</a></div></li>
             </ul>
             <h3>Opening Hours</h3>
             <table className="hours">
               <tbody>
-                <tr><td>Monday – Thursday</td><td>12:00 – 23:00</td></tr>
-                <tr><td>Friday – Saturday</td><td>12:00 – 01:00</td></tr>
-                <tr><td>Sunday Brunch &amp; Dinner</td><td>10:00 – 23:00</td></tr>
+                {BRAND.hours.map(([d, t]) => <tr key={d}><td>{d}</td><td>{t}</td></tr>)}
               </tbody>
             </table>
             <h3 style={{ marginTop: "2rem" }}>Follow Us</h3>
             <Socials />
           </div>
           <div className="reveal d1">
-            {/* Placeholder map: swap for a Google Maps embed with the real address */}
-            <div className="map" role="img" aria-label="Map placeholder">
-              <svg viewBox="0 0 400 275" preserveAspectRatio="none" aria-hidden="true">
-                <g fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round">
-                  <path d="M0 60 L250 90" /><path d="M40 0 L120 275" /><path d="M0 180 L240 160" /><path d="M180 0 L210 275" />
-                </g>
-                <g fill="none" stroke="#f3d9a4" strokeWidth="4"><path d="M90 0 Q120 140 60 275" /></g>
-                <g fill="none" stroke="#fff" strokeWidth="2.5" opacity=".8"><path d="M0 120 L230 125" /><path d="M0 230 L232 215" /><path d="M150 0 L165 275" /></g>
-              </svg>
-              <div className="pin"><span><Icon name="pin" /></span><span>Seaglass Beach Kitchen</span></div>
-              <div className="note">Map placeholder</div>
-            </div>
+            <iframe
+              className="map map-embed"
+              title={`Map: ${BRAND.address}`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent("Soul Beach Colombo, " + BRAND.address)}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>

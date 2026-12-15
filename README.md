@@ -1,6 +1,6 @@
-# Seaglass Beach Kitchen: React build
+# Soul Beach Colombo: React concept site
 
-The cinematic React version of the Seaglass concept site. It has the same brand, pages and content as the static site one folder up, which is left unchanged.
+A cinematic concept website for Soul Beach Colombo (44 Campbell Place, Dehiwala-Mount Lavinia), built as a pitch.
 
 ## Run it
 
@@ -65,7 +65,7 @@ public/assets/360/        panoramas for the 360° tour
 
 ## Swapping content
 
-- **Brand name, address, phone and hours:** `src/data/site.js`
+- **Brand name, address, phone, hours and social links:** `src/data/site.js`
 - **Hero film:** the `FILM` constant in `src/components/DayNightHero.jsx` (currently Pexels 34057754, "Sunset by the ocean at cozy beachfront cafe", free to use).
 - **Hero headlines:** the `STAGES` array in the same file.
 - **Dishes and prices:** the `PLATES` array in `pages/Home.jsx` and the `MENU` array in `pages/Menu.jsx`.
@@ -79,4 +79,4 @@ Take the current source from [reactbits.dev](https://reactbits.dev) (JS + CSS va
 curl -s https://reactbits.dev/r/<Name>-JS-CSS.json
 ```
 
-This is a concept site: all names, prices and reviews are sample content.
+This is a concept site. The name, address, phone, map and social links are the restaurant's real public details. The menu, prices, reviews, story and opening hours are sample content to replace with the restaurant's own.

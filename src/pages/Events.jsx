@@ -22,7 +22,7 @@ export default function Events() {
         <div className="container">
           <div className="section-head center reveal">
             <h2>Your Moment, Our Beach</h2>
-            <p className="lead">From intimate gatherings to grand celebrations, Seaglass is the perfect setting for your special occasion — with menus, décor and music shaped around you.</p>
+            <p className="lead">From intimate gatherings to grand celebrations, Soul Beach is the perfect setting for your special occasion — with menus, décor and music shaped around you.</p>
           </div>
           <div className="grid-4">
             {CARDS.map(([ic, title, text], i) => (

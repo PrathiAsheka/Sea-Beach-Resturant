@@ -4,6 +4,7 @@ import Icon from "../components/Icon";
 import Dialog from "../components/Dialog";
 import { Palm, Wave } from "../components/Decor";
 import { Socials } from "../components/Footer";
+import { BRAND } from "../data/site";
 import CircularGallery from "../components/reactbits/CircularGallery";
 import ShinyText from "../components/reactbits/ShinyText";
 import { ScrollTrigger } from "../lib/motion";
@@ -55,7 +56,7 @@ export default function Gallery() {
   return (
     <>
       <PageHero image="https://images.unsplash.com/photo-1484821582734-6c6c9f99a672?auto=format&fit=crop&w=2000&q=75"
-                eyebrow="Moments at Seaglass" title="Gallery" sub="Sunsets, plates and people we love." />
+                eyebrow="Moments at Soul Beach" title="Gallery" sub="Sunsets, plates and people we love." />
 
       {/* WEBGL CURVED GALLERY */}
       <section className="section" style={{ paddingBottom: 40 }} data-palm="left">
@@ -63,7 +64,7 @@ export default function Gallery() {
         <div className="container">
           <div className="section-head center reveal" style={{ marginBottom: "1rem" }}>
             <span className="eyebrow lined">In Motion</span>
-            <h2>Spin Through Seaglass</h2>
+            <h2>Spin Through Soul Beach</h2>
             <p className="lead">Drag, swipe or use the arrow keys to move through the reel; click a photo to bring it forward.</p>
           </div>
         </div>
@@ -118,7 +119,7 @@ export default function Gallery() {
         <div className="container reveal">
           <ShinyText text="tag us in your sunset" className="script" color="#d6aa66" shineColor="#fff3dc" speed={3.2} style={{ fontSize: "2.6rem" }} />
           <h2>Follow Our Journey</h2>
-          <p className="lead" style={{ marginInline: "auto" }}>@seaglass.example — share your moments with us.</p>
+          <p className="lead" style={{ marginInline: "auto" }}>{BRAND.handle}: share your moments with us on TikTok.</p>
           <Socials style={{ justifyContent: "center" }} />
         </div>
       </section>

@@ -138,3 +138,6 @@ body::after { content: none; }
   .site-header.menu-open .nav { bottom: auto; height: 100vh; height: 100dvh; overflow-y: auto; }
   .site-header.menu-open { background: rgba(12, 26, 37, .98); }
 }
+
+/* real map on the Contact page */
+.map-embed { display: block; width: 100%; border: 0; filter: saturate(.85) contrast(1.02); }

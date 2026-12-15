@@ -1,11 +1,15 @@
 /* Brand details and navigation: change them in one place. */
 export const BRAND = {
-  name: "SEAGLASS",
-  sub: "BEACH KITCHEN",
-  address: "No. 00, Ocean Promenade, Seaside Town",
-  phone: "+94 00 000 0000",
-  email: "hello@seaglass.example",
-  hours: [["Mon – Thu", "12:00 – 23:00"], ["Fri – Sat", "12:00 – 01:00"], ["Sunday", "10:00 – 23:00"]],
+  name: "SOUL BEACH",
+  sub: "COLOMBO",
+  address: "44 Campbell Place, Dehiwala-Mount Lavinia 10350, Sri Lanka",
+  phone: "070 450 0500",
+  tel: "+94704500500",
+  // opening hours are not published anywhere we could verify: ask the restaurant, then list them here
+  hours: [["Opening hours", "Call 070 450 0500 to check"]],
+  facebook: "https://www.facebook.com/SoulBeachColomboSL/",
+  tiktok: "https://www.tiktok.com/@soul.beach.colombo",
+  handle: "@soul.beach.colombo",
 };
 
 export const PAGES = [
@@ -37,6 +41,7 @@ export const ICONS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
   facebook: '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5H17V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9v2.2H8.5v3H11V21"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.3 4.6 5 4.9"/>',
   music: '<path d="M9 18V5.5l11-2.2v12.4"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15.7" r="3"/>',
   chat: '<path d="M4 20.5l1.4-4.1A8.5 8.5 0 1 1 8.3 19z"/><path d="M9 9.5c.3 2.3 2.2 4.4 4.6 5l1.2-1.3 1.8.9"/>',
   cake: '<path d="M4 21h16M5 21v-8h14v8M5 16.5c2.3 1.2 3.4 1.2 4.7 0s2.6-1.2 4.6 0 3.4 1.2 4.7 0M12 13V9.5"/><path d="M12 7c.9 0 1.4-1.1 0-3.2-1.4 2.1-.9 3.2 0 3.2z"/>',

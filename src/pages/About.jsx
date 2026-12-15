@@ -18,7 +18,7 @@ export default function About() {
         <div className="container hero-content" style={{ paddingBottom: 160 }}>
           <span className="eyebrow lined reveal">Our Story</span>
           <h1 className="reveal d1">Built on Salt, <br /><span className="script">Sand</span> &amp; Smiles</h1>
-          <p className="reveal d2">Seaglass started with a borrowed grill, three tables and one simple idea — great food tastes better with your feet in the sand.</p>
+          <p className="reveal d2">Soul Beach started with a borrowed grill, three tables and one simple idea — great food tastes better with your feet in the sand.</p>
           <button className="play reveal d3" data-video><span className="circle"><Icon name="play" /></span>Watch Our Story</button>
         </div>
         <Wave />
@@ -31,7 +31,7 @@ export default function About() {
           <div className="reveal">
             <span className="eyebrow">More Than a Restaurant</span>
             <h2>A Feeling You Take Home</h2>
-            <p className="lead">Seaglass is a place to slow down. Long lunches that drift into sunset, friends who become regulars, and a kitchen that cooks what the ocean gives us each day.</p>
+            <p className="lead">Soul Beach is a place to slow down. Long lunches that drift into sunset, friends who become regulars, and a kitchen that cooks what the ocean gives us each day.</p>
             <p className="lead">We keep things honest: local fishermen, island spices, fresh fruit at the bar and a team that treats every guest like family.</p>
             <p className="story-quote" style={{ marginTop: "1.5rem" }}>Good food. Great company.<span className="underline" /></p>
           </div>
@@ -102,7 +102,7 @@ export default function About() {
         <div className="bg" style={{ backgroundImage: `url('${img("1578474846511-04ba529f0b88", 2000)}')` }} />
         <Wave top style={{ zIndex: 3 }} />
         <div className="container center cta-band">
-          <h2 className="reveal">Experience the Seaglass Lifestyle</h2>
+          <h2 className="reveal">Experience the Soul Beach Lifestyle</h2>
           <p className="reveal d1" style={{ color: "rgba(255,250,243,.82)" }}>One visit and you'll understand.</p>
           <Link to="/reservations" className="btn btn-gold reveal d2"><Icon name="calendar" />Reserve a Table</Link>
         </div>
