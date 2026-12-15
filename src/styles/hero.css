@@ -34,12 +34,12 @@
 /* lines are masks for the turn-over; the second one has room for the tall script word */
 .dn-title .ln { padding: 0 .3em .06em 0; margin-bottom: -.06em; }
 .dn-title .ln > span { white-space: nowrap; }
-.dn-title .ln-2 { padding: .5em .6em .3em 0; margin: -.5em 0 -.3em; }
+.dn-title .ln-2 { padding: .5em .6em .3em 0; margin: -.36em 0 -.3em; }   /* a little extra room so the script word clears the line above */
 .dn-title em { font-style: normal; color: inherit; }
 .dn-title .dn-script {
   display: inline-block; font-family: var(--script); font-weight: 400; font-style: normal;
-  color: var(--gold-2); font-size: 1.62em; line-height: 0; letter-spacing: 0; vertical-align: baseline;
-  margin-left: .04em; transform: translateY(.06em) rotate(-4deg); transform-origin: left bottom;
+  color: var(--gold-2); font-size: 1.5em; line-height: 0; letter-spacing: 0; vertical-align: baseline;
+  margin-left: .04em; transform: translateY(.1em) rotate(-2.5deg); transform-origin: left bottom;
   text-shadow: 0 6px 30px rgba(0, 0, 0, .4);
 }
 
