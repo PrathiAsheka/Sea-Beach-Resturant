@@ -1,7 +1,7 @@
 /* =========================================================
    Hero, laid out after the client's sample: eyebrow, a large serif
    headline ending in a gold script word, two buttons, a "Scroll Down" cue and a navy wave carrying three
-   features. Behind it, one film of guests at beach tables is graded
+   features. Behind it, one film of a Sri Lankan beach at sunset is graded
    by scroll from day through golden hour to night, and the words
    turn over in three stages. The stage is CSS-sticky inside a tall
    track; a scrubbed GSAP ScrollTrigger feeds progress into CSS vars.
@@ -11,23 +11,23 @@ import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import { gsap, useGSAP, REDUCED, clamp, lerp, span, smooth, easeOut, easeInOut } from "../lib/motion";
 
-const FILM = "https://videos.pexels.com/video-files/34057754/14444409_1920_1080_24fps.mp4";   // Pexels 34057754: guests on a beachfront terrace at sunset
+const FILM = "https://videos.pexels.com/video-files/29061136/12561654_1920_1080_60fps.mp4";   // Pexels 29061136: sunset over a Sri Lankan beach
 
 const STAGES = [
-  { kicker: ["Dine", "Relax", "Unwind"], lines: ["Where the Ocean", "Meets Your"], script: "Table",
-    sub: "Barefoot dining on the water's edge, filled with fire-grilled catch, cold drinks and long, golden afternoons." },
+  { kicker: ["Dehiwala", "Mount Lavinia"], lines: ["Colombo's Soul,", "Right on the"], script: "Beach",
+    sub: "Sea-breeze dining on the sand at Dehiwala: fresh seafood, cold drinks and a playlist that sets the mood." },
   { kicker: ["Golden hour", "Sundowners"], lines: ["Front-Row Seats", "for the"], script: "Sunset",
-    sub: "Every table faces west. Order a spritz, pull your chair to the sand and watch the sky turn gold." },
-  { kicker: ["By night", "Lanterns on"], lines: ["Candlelight &", "Waves on the"], script: "Sand",
-    sub: "When the sun goes down the lanterns come up: candlelit seafood, slow cocktails and the sound of the waves." },
+    sub: "On Colombo's west coast the sun sets straight into the sea. Pull up a chair, order a drink and watch the sky turn gold." },
+  { kicker: ["After dark", "By the waves"], lines: ["Long Nights,", "Close to the"], script: "Waves",
+    sub: "Stay as the lights come up: seafood favourites, good music and the Indian Ocean a few steps from your table." },
 ];
 const TURNS = [0.27, 0.66];   // scroll points where the words turn over
 const TURN_W = 0.14;          // how much scroll each turn takes
 
 const FEATURES = [
-  ["fork", "Delicious Cuisine", "Fresh flavours, crafted with care"],
-  ["wave", "Beachfront Ambience", "Dine by the ocean"],
-  ["cocktail", "Unforgettable Moments", "Good food. Great company."],
+  ["fork", "Seafood & More", "Fresh flavours by the sea"],
+  ["wave", "On Dehiwala Beach", "Steps from the sand"],
+  ["cocktail", "Sunset Sessions", "Drinks, music, good company"],
 ];
 
 // stable pseudo-random lantern glints
@@ -84,7 +84,7 @@ export default function DayNightHero() {
       set("--dusk", (smooth(span(p, 0.5, 1)) * 0.42).toFixed(3));
       set("--bloom", smooth(span(p, 0.62, 0.95)).toFixed(3));
       set("--nf", lerp(-40, 104, smooth(span(p, 0.45, 1))).toFixed(2));
-      set("--fb", lerp(1.2, 0.8, n).toFixed(3));
+      set("--fb", lerp(1.02, 0.78, n).toFixed(3));
       set("--fsat", lerp(1.15, 0.88, n).toFixed(3));
       set("--fc", lerp(1, 1.1, n).toFixed(3));
       set("--glints", span(p, 0.7, 0.95).toFixed(3));
@@ -129,7 +129,11 @@ export default function DayNightHero() {
       <div className="dn-track">
         <div className="dn-stage">
           <div className="dn-media" aria-hidden="true">
-            <video ref={filmRef} className="dn-video dn-film" muted loop playsInline preload="auto" src={FILM} />
+            <video
+              ref={filmRef} className="dn-video dn-film" muted loop playsInline preload="auto" src={FILM}
+              // the stock CDN sometimes refuses the first request: try once more
+              onError={e => { const v = e.currentTarget; if (!v.dataset.retried) { v.dataset.retried = "1"; setTimeout(() => { v.load(); sync(paused); }, 1200); } }}
+            />
             <div className="dn-daysky" />
             <div className="dn-glow" />
             <div className="dn-dusk" />
@@ -165,7 +169,7 @@ export default function DayNightHero() {
                   <span className="ln ln-2"><span>{s.lines[1]} <em className="dn-script">{s.script}</em></span></span>
                 </span>
               ))}
-              <span className="sr-only">Soul Beach Colombo — where the ocean meets your table, from sunlit lunches to lantern-lit dinners on the sand</span>
+              <span className="sr-only">Soul Beach Colombo: seafood, sundowners and long nights on Dehiwala beach</span>
             </h1>
             <div className="dn-sub">
               {STAGES.map((s, i) => <p key={i} data-set={i} aria-hidden={i > 0}>{s.sub}</p>)}

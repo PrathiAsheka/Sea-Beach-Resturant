@@ -8,7 +8,7 @@
 /* left-to-right shade so the copy reads over the film, as in the sample */
 .dn-shade {
   background:
-    linear-gradient(90deg, rgba(12, 26, 37, .86) 0%, rgba(12, 26, 37, .55) 30%, rgba(12, 26, 37, .08) 58%, rgba(12, 26, 37, 0) 70%),
+    linear-gradient(90deg, rgba(12, 26, 37, .88) 0%, rgba(12, 26, 37, .66) 32%, rgba(12, 26, 37, .3) 58%, rgba(12, 26, 37, 0) 78%),
     linear-gradient(180deg, rgba(12, 26, 37, .7) 0%, rgba(12, 26, 37, 0) 22%);
 }
 
@@ -112,6 +112,8 @@
 /* ---------- phones ---------- */
 @media (max-width: 720px) {
   .dn-stage { --wave-h: 128px; }
+  /* phones: the copy sits low, over the sun, so shade from the bottom up */
+  .dn-shade { background: linear-gradient(0deg, rgba(12, 26, 37, .9) 0%, rgba(12, 26, 37, .78) 42%, rgba(12, 26, 37, .2) 66%, rgba(12, 26, 37, 0) 78%), linear-gradient(180deg, rgba(12, 26, 37, .7) 0%, rgba(12, 26, 37, 0) 22%); }
   .dn-copy { top: auto; left: 20px; right: 20px; width: auto; bottom: calc(var(--wave-h) + 26px); }
   .dn-kicker { font-size: .7rem; letter-spacing: .36em; }
   .dn-title { font-size: clamp(2.2rem, 9.6vw, 3.2rem); }
@@ -132,6 +134,3 @@
 @media (prefers-reduced-motion: reduce) {
   .dn-mouse i { animation: none; }
 }
-
-/* the terrace film: on narrow screens keep the two guests (right of frame) in view */
-@media (max-width: 980px) { .dn-film { object-position: 78% 55%; } }

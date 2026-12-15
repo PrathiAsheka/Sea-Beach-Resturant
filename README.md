@@ -46,7 +46,7 @@ public/assets/360/        panoramas for the 360° tour
 
 ## The motion, page by page
 
-- **Home hero:** laid out after the client's sample (eyebrow, serif headline with a gold script word, "Scroll Down" cue, navy wave with three features). Behind it, one film of two guests on a beachfront terrace looking out over the sea at sunset. As you scroll, a scrubbed ScrollTrigger (`scrub: 1.1`) grades it from day through golden hour to night. The headline turns over in three stages (…Meets Your *Table* → …for the *Sunset* → …on the *Sand*). The opening (gold line, shutter, film zoom) plays on first load.
+- **Home hero:** laid out after the client's sample (eyebrow, serif headline with a gold script word, "Scroll Down" cue, navy wave with three features). Behind it, one film of a Sri Lankan beach at sunset (the west-coast view Soul Beach faces). As you scroll, a scrubbed ScrollTrigger (`scrub: 1.1`) grades it from day through golden hour to night. The headline turns over in three stages (…Right on the *Beach* → …for the *Sunset* → …Close to the *Waves*). The opening (gold line, shutter, film zoom) plays on first load.
 - **Ribbon:** React Bits ScrollVelocity. It speeds up and leans in the direction you scroll.
 - **Statement:** the words light up as you read down the page. The numbers below it count up (CountUp).
 - **Signature plates:** on desktop the section pins and the cards slide sideways while you scroll. Each photo drifts inside its frame. Phones get a native swipe row instead.
@@ -66,7 +66,7 @@ public/assets/360/        panoramas for the 360° tour
 ## Swapping content
 
 - **Brand name, address, phone, hours and social links:** `src/data/site.js`
-- **Hero film:** the `FILM` constant in `src/components/DayNightHero.jsx` (currently Pexels 34057754, "Sunset by the ocean at cozy beachfront cafe", free to use).
+- **Hero film:** the `FILM` constant in `src/components/DayNightHero.jsx` (currently Pexels 29061136, "Tranquil beach sunset in Sri Lanka", free to use; ideally replace it with Soul Beach's own footage).
 - **Hero headlines:** the `STAGES` array in the same file.
 - **Dishes and prices:** the `PLATES` array in `pages/Home.jsx` and the `MENU` array in `pages/Menu.jsx`.
 - **360° photos:** replace the files in `public/assets/360/` and keep their names.
