@@ -36,6 +36,9 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className={`site-header${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`} onKeyDown={onKeyDown}>
+      <p className="concept-bar">
+        Concept design by <strong>Let Me Handle You</strong><span className="concept-sep"> · </span><span className="concept-more">not the official Soul Beach website</span>
+      </p>
       <div className="container nav-wrap">
         <Logo />
         <nav className="nav" id="site-nav" aria-label="Main">

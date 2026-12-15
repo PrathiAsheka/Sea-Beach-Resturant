@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {titleCase(BRAND.name)} {titleCase(BRAND.sub)}. All rights reserved.</span>
-          <span>Designed &amp; developed by <strong className="maker">Let Me Handle You</strong></span>
+          <span>Concept design by <strong className="maker">Let Me Handle You</strong>. Not the official Soul Beach website; menu, prices and reviews are samples.</span>
         </div>
       </div>
     </footer>

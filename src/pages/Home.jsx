@@ -192,6 +192,7 @@ export default function Home() {
           <div className="section-head center reveal">
             <span className="eyebrow lined">Kind Words</span>
             <h2>Guests Keep Coming Back</h2>
+            <p className="lead">Sample reviews for this concept design. Real guest reviews go here.</p>
           </div>
           <div className="grid-3">
             {REVIEWS.map(([q, t], i) => (

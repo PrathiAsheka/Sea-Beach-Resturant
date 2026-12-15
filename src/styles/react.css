@@ -144,3 +144,14 @@ body::after { content: none; }
 .footer-bottom .maker { color: var(--gold-2); font-weight: 500; }
 .footer-bottom { padding-right: 84px; padding-bottom: 12px; }   /* clears the floating Book button */
 @media (max-width: 720px) { .footer-bottom { flex-direction: column; } }
+
+/* concept label: a slim strip at the very top, folds away once you scroll */
+.concept-bar {
+  margin: -22px 0 14px; padding: 6px 16px; text-align: center;
+  font-size: .78rem; letter-spacing: .02em; color: rgba(248, 238, 223, .85);
+  background: rgba(12, 26, 37, .72); border-bottom: 1px solid rgba(214, 170, 102, .25);
+  max-height: 40px; overflow: hidden; transition: max-height .4s, padding .4s, margin .4s, opacity .4s;
+}
+.concept-bar strong { color: var(--gold-2); font-weight: 500; }
+.site-header.scrolled .concept-bar { max-height: 0; padding-block: 0; margin: -12px 0 0; opacity: 0; border: 0; }
+@media (max-width: 520px) { .concept-sep, .concept-more { display: none; } .concept-bar::after { content: " · concept only"; } }
